@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: d71dc468592595f4eb1971441a0950e4
+  m_Entries:
+  - m_Id: 212169072640
+    m_Key: Menu.Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 308944248832
+    m_Key: Menu.Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 378099933184
+    m_Key: Menu.Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 419216695296
+    m_Key: Menu.Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 463470796800
+    m_Key: Menu.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 509763330048
+    m_Key: Pause.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 573252509696
+    m_Key: Pause.Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623114395648
+    m_Key: Pause.MainMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 657998422016
+    m_Key: Settings.Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713912688640
+    m_Key: Settings.Sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 769051009024
+    m_Key: Settings.Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 822721323008
+    m_Key: End.Win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870976790528
+    m_Key: End.Lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 949770985472
+    m_Key: End.Retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017324445696
+    m_Key: Loading.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 249678432247808
+    m_Key: Wave.New
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4937457136472949002
+  references:
+    version: 2
+    RefIds:
+    - rid: 4937457136472949002
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796453459799

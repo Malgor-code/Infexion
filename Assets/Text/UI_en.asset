@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: d71dc468592595f4eb1971441a0950e4, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 212169072640
+    m_Localized: Start game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 308944248832
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 378099933184
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 419216695296
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 463470796800
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 509763330048
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 573252509696
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623114395648
+    m_Localized: Main menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 657998422016
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713912688640
+    m_Localized: Sound effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 769051009024
+    m_Localized: Language / Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 822721323008
+    m_Localized: Total outbreak!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870976790528
+    m_Localized: You got hunted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 949770985472
+    m_Localized: Play again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017324445696
+    m_Localized: Loading...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 249678432247808
+    m_Localized: New wave!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
