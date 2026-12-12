@@ -9,10 +9,19 @@ public class PauseMenu : MonoBehaviour
 
     bool open;
 
-    public void OnPause(InputAction.CallbackContext ctx)
+    InputAction pauseAction;
+
+    void Awake()
     {
-        if (ctx.performed && !GameManager.Ended) SetOpen(!open);
+        pauseAction = new InputAction("Pause", InputActionType.Button);
+        pauseAction.AddBinding("<Keyboard>/escape");
+        pauseAction.AddBinding("<Gamepad>/start");
+        pauseAction.performed += _ => { if (!GameManager.Ended) SetOpen(!open); };
     }
+
+    void OnEnable() => pauseAction.Enable();
+    void OnDisable() => pauseAction.Disable();
+    void OnDestroy() => pauseAction.Dispose();
 
     void SetOpen(bool value)
     {

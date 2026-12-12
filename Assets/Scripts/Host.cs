@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,24 +11,28 @@ public class Host : MonoBehaviour
     [SerializeField] float infectRadius = 1.3f;
     [SerializeField] float personSpeed = 2.5f;
     [SerializeField] float zombieSpeed = 3.2f;
-    [SerializeField] Color personColor = Color.white;
-    [SerializeField] Color zombieColor = new Color(0.3f, 0.8f, 0.3f);
+    [SerializeField] Transform model;
+    [SerializeField] GameObject zombieModel;
+
+    public static readonly List<Host> All = new List<Host>();
+    public static event System.Action<Host> Converted; 
 
     static readonly Collider[] buffer = new Collider[32];
 
     NavMeshAgent agent;
-    Renderer rend;
 
     public bool IsZombie { get; private set; }
+    public Transform Model => model;
+    public NavMeshAgent Agent => agent;
 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        rend = GetComponentInChildren<Renderer>();
+        if (model == null && transform.childCount > 0) model = transform.GetChild(0);
     }
 
-    void OnEnable() => GameManager.PauseChanged += OnPause;
-    void OnDisable() => GameManager.PauseChanged -= OnPause;
+    void OnEnable() { GameManager.PauseChanged += OnPause; All.Add(this); }
+    void OnDisable() { GameManager.PauseChanged -= OnPause; All.Remove(this); }
 
     void Start()
     {
@@ -44,19 +49,27 @@ public class Host : MonoBehaviour
     {
         if (IsZombie || GameManager.Ended) return;
         IsZombie = true;
+        SwapModel();
         Apply();
+        Converted?.Invoke(this);
         GameManager.ReportInfected(transform.position);
     }
 
-    void Apply()
+    void SwapModel()
     {
-        agent.speed = IsZombie ? zombieSpeed : personSpeed;
-        rend.material.color = IsZombie ? zombieColor : personColor;
+        if (zombieModel == null) return;
+        Vector3 pos = Vector3.zero;
+        Quaternion rot = Quaternion.identity;
+        if (model != null) { pos = model.localPosition; rot = model.localRotation; Destroy(model.gameObject); }
+        model = Instantiate(zombieModel, transform).transform;
+        model.SetLocalPositionAndRotation(pos, rot);
     }
+
+    void Apply() => agent.speed = IsZombie ? zombieSpeed : personSpeed;
 
     IEnumerator Brain()
     {
-        yield return GameManager.Wait(Random.value); 
+        yield return GameManager.Wait(Random.value);
         while (true)
         {
             yield return new WaitUntil(() => !GameManager.Paused);

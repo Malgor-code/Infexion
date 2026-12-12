@@ -9,9 +9,9 @@ public class WaveSpawner : MonoBehaviour
     [Serializable]
     public struct Wave
     {
-        public int persons; 
+        public int persons;
         public int hunters; 
-        public float interval; 
+        public float interval;
     }
 
     [SerializeField] Wave[] waves;
@@ -47,8 +47,13 @@ public class WaveSpawner : MonoBehaviour
         }
     }
 
-    void OnCleared()
+    void OnCleared() => StartCoroutine(Cleared());
+
+    IEnumerator Cleared()
     {
+        foreach (GameObject go in spawned)
+            if (go != null && go.TryGetComponent(out Hunter _)) Destroy(go);
+        yield return GameManager.Wait(1.2f);
         Clear();
         if (current + 1 >= waves.Length) GameManager.Win();
         else StartCoroutine(NextWave());

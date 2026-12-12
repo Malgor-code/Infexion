@@ -7,14 +7,15 @@ using UnityEngine.InputSystem;
 
 public class FxManager : MonoBehaviour
 {
-    [SerializeField] ParticleSystem infectBurst;
+    [SerializeField] ParticleSystem infectBurst; 
     [SerializeField] TrailRenderer dashTrail; 
-    [SerializeField] CinemachineCamera vcam;  
-    [SerializeField] CinemachineImpulseSource impulse;
-    [SerializeField] CanvasGroup vignette; 
+    [SerializeField] CinemachineCamera vcam; 
+    [SerializeField] CinemachineImpulseSource impulse; 
+    [SerializeField] CanvasGroup vignette;
     [SerializeField] CanvasGroup waveBanner; 
+    [SerializeField] CanvasGroup flash; 
     [SerializeField] AudioSource sfx;
-    [SerializeField] AudioClip infectClip, dashClip, waveClip, loseClip, winClip;
+    [SerializeField] AudioClip infectClip, dashClip, waveClip, clearClip, loseClip, winClip;
 
     readonly List<ParticleSystem> pool = new List<ParticleSystem>();
     int next;
@@ -33,6 +34,7 @@ public class FxManager : MonoBehaviour
         GameManager.InfectedAt += OnInfected;
         GameManager.DashStarted += OnDash;
         GameManager.WaveChanged += OnWave;
+        GameManager.WaveCleared += OnCleared;
         GameManager.PauseChanged += OnPause;
         GameManager.Won += OnWon;
         GameManager.Lost += OnLost;
@@ -43,6 +45,7 @@ public class FxManager : MonoBehaviour
         GameManager.InfectedAt -= OnInfected;
         GameManager.DashStarted -= OnDash;
         GameManager.WaveChanged -= OnWave;
+        GameManager.WaveCleared -= OnCleared;
         GameManager.PauseChanged -= OnPause;
         GameManager.Won -= OnWon;
         GameManager.Lost -= OnLost;
@@ -77,6 +80,21 @@ public class FxManager : MonoBehaviour
         if (waveBanner != null) StartCoroutine(Banner());
     }
 
+    void OnCleared()
+    {
+        Sound(clearClip, 1f, 1f);
+        Rumble(0.5f, 0.8f, 0.25f);
+        Shake(0.8f);
+        StartCoroutine(FovPunch(14f, 0.4f, true));
+        if (flash != null) StartCoroutine(Flash());
+    }
+
+    IEnumerator Flash()
+    {
+        yield return Fade(flash, 0.8f, 0.08f, true);
+        yield return Fade(flash, 0f, 0.5f, true);
+    }
+
     void OnWon() { Sound(winClip, 1f, 1f); Rumble(0.3f, 0.6f, 0.4f); }
 
     void OnLost()
@@ -95,6 +113,7 @@ public class FxManager : MonoBehaviour
             else if (ps.isPaused) ps.Play(true);
         }
     }
+
     IEnumerator Trail()
     {
         dashTrail.emitting = true;
@@ -121,9 +140,9 @@ public class FxManager : MonoBehaviour
         vcam.Lens = lens;
     }
 
-    IEnumerator FovPunch(float add, float dur)
+    IEnumerator FovPunch(float add, float dur, bool ignorePause = false)
     {
-        yield return Tween(dur, k => SetFov(baseFov + add * Mathf.Sin(k * Mathf.PI)), false);
+        yield return Tween(dur, k => SetFov(baseFov + add * Mathf.Sin(k * Mathf.PI)), ignorePause);
         SetFov(baseFov);
     }
 
@@ -133,7 +152,6 @@ public class FxManager : MonoBehaviour
         float from = g.alpha;
         yield return Tween(dur, k => g.alpha = Mathf.Lerp(from, to, k), ignorePause);
     }
-
     IEnumerator Tween(float dur, Action<float> step, bool ignorePause)
     {
         for (float t = 0f; t < dur;)

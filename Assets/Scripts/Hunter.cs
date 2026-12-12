@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,12 +9,16 @@ public class Hunter : MonoBehaviour
     [SerializeField] Transform target;
     [SerializeField] float repathTime = 0.2f;
 
+    public static readonly List<Hunter> All = new List<Hunter>(); 
+
     NavMeshAgent agent;
+
+    public NavMeshAgent Agent => agent;
 
     void Awake() => agent = GetComponent<NavMeshAgent>();
 
-    void OnEnable() => GameManager.PauseChanged += OnPause;
-    void OnDisable() => GameManager.PauseChanged -= OnPause;
+    void OnEnable() { GameManager.PauseChanged += OnPause; All.Add(this); }
+    void OnDisable() { GameManager.PauseChanged -= OnPause; All.Remove(this); }
 
     void Start()
     {
